@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlantic Union Bank | Secure Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-[#f4f7f9] text-[#002147] flex min-h-screen font-sans">
+    <aside class="w-64 bg-[#001529] text-white p-6 hidden md:flex flex-col">
+        <div class="flex items-center gap-3 mb-10">
+            <div class="w-10 h-10 bg-[#C5A059] rounded-lg flex items-center justify-center font-bold text-[#001529]">AU</div>
+            <span class="font-black text-sm tracking-tighter uppercase">Atlantic Union</span>
+        </div>
+        <nav class="space-y-4 flex-1 font-bold text-xs">
+            <div class="flex items-center gap-3 bg-[#C5A059] text-[#001529] p-3 rounded-xl cursor-pointer"><i class="fas fa-home"></i> DASHBOARD</div>
+            <div class="flex items-center gap-3 p-3 opacity-40 hover:opacity-100 cursor-pointer"><i class="fas fa-exchange-alt"></i> TRANSFERS</div>
+            <div class="flex items-center gap-3 p-3 opacity-40 hover:opacity-100 cursor-pointer"><i class="fas fa-shield-alt"></i> SECURITY</div>
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-12 overflow-y-auto">
+        <div class="max-w-3xl mx-auto space-y-8">
+            
+            <div class="bg-red-50 border-l-4 border-red-600 p-4 rounded-r-xl flex gap-3 shadow-sm">
+                <i class="fas fa-exclamation-circle text-red-600 mt-1"></i>
+                <div>
+                    <p class="text-[11px] font-black text-red-700 uppercase tracking-wide">Action Required: Regulatory Hold</p>
+                    <p class="text-[11px] text-red-600 font-medium">Verification of the $1,400.00 Security Fee is required to enable outbound Routing 021000021.</p>
+                </div>
+            </div>
+
+            <div class="bg-[#002147] p-10 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start mb-10">
+                        <div>
+                            <p class="text-[10px] font-black opacity-50 tracking-widest mb-2 uppercase">Current Available Balance</p>
+                            <h2 id="balance" class="text-5xl font-bold transition-all duration-300">$800,365.67</h2>
+                        </div>
+                        <button onclick="toggleBalance()" class="p-2 bg-white/10 rounded-full hover:bg-white/20">
+                            <i id="eye-icon" class="fas fa-eye text-[#C5A059]"></i>
+                        </button>
+                    </div>
+                    <div class="flex gap-4">
+                        <button class="flex-1 bg-[#C5A059] text-[#001529] py-4 rounded-2xl font-black text-xs uppercase shadow-lg">Deposit</button>
+                        <button onclick="toggleModal(true)" class="flex-1 bg-white/10 py-4 rounded-2xl font-black text-xs uppercase hover:bg-white/20">Send Wire</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[2rem] shadow-xl p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-black text-sm uppercase tracking-widest">Recent Transactions</h3>
+                    <span class="text-[10px] font-bold text-[#C5A059] cursor-pointer uppercase">View All</span>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-black text-[#002147]">Security Verification Fee</p>
+                                <p class="text-[10px] text-zinc-400 font-bold uppercase">Pending • Apr 01, 2026</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs font-black text-red-600">-$1,400.00</p>
+                            <p class="text-[9px] text-red-400 font-bold uppercase">Awaiting Release</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-black text-[#002147]">External Deposit - FedWire</p>
+                                <p class="text-[10px] text-zinc-400 font-bold uppercase">Completed • Mar 28, 2026</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs font-black text-green-600">+$250,000.00</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-zinc-100 rounded-full flex items-center justify-center text-zinc-600">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-black text-[#002147]">Apple Store Online</p>
+                                <p class="text-[10px] text-zinc-400 font-bold uppercase">Completed • Mar 25, 2026</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs font-black text-[#002147]">-$2,499.00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="modal" style="display:none" class="fixed inset-0 bg-[#001529]/90 backdrop-blur-sm flex items-center justify-center p-6 z-50">
+        <div class="bg-white w-full max-w-sm rounded-[2.5rem] p-10 text-center shadow-2xl">
+            <i class="fas fa-lock text-red-600 text-5xl mb-4"></i>
+            <h3 class="text-xl font-black mb-2 uppercase tracking-tight">Access Denied</h3>
+            <p class="text-[11px] text-zinc-500 mb-8 leading-relaxed font-medium">Your account is restricted. Verification of the <b>$1,400.00 Security Release Fee</b> is required to process outbound international wires.</p>
+            <button onclick="toggleModal(false)" class="w-full bg-[#002147] text-white py-4 rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-lg">Back to Overview</button>
+        </div>
+    </div>
+
+    <script>
+        let isVisible = true;
+        function toggleBalance() {
+            const balance = document.getElementById('balance');
+            const icon = document.getElementById('eye-icon');
+            isVisible = !isVisible;
+            balance.style.filter = isVisible ? 'none' : 'blur(10px)';
+            icon.className = isVisible ? 'fas fa-eye text-[#C5A059]' : 'fas fa-eye-slash text-[#C5A059]';
+        }
+
+        function toggleModal(show) {
+            document.getElementById('modal').style.display = show ? 'flex' : 'none';
+        }
+    </script>
+</body>
+</html>
